@@ -1,73 +1,22 @@
-# Timmer Jamshed | Cloud & DevOps Engineer
+# Timmer Jamshed — Portfolio
 
-**Cloud Infrastructure | DevOps | Linux | Docker | CI/CD | AWS**
+Static HTML/CSS/vanilla-JavaScript portfolio prepared from the saved portfolio source and verified CV content.
 
-I'm an IT professional with a Bachelor's degree in Information Technology and hands-on experience in IT support, cloud infrastructure, containerization, automation, and application deployment.
+## Files
+- `index.html` — responsive portfolio page.
+- `assets/timmer-jamshed.webp` — portrait supplied by Timmer for the profile section.
+- `assets/Timmer_Jamshed_CV.pdf` — two-page CV.
 
-I'm building practical skills in Cloud and DevOps through engineering projects involving AWS, Linux, Docker, Jenkins, CI/CD pipelines, and monitoring tools.
+## Publish to GitHub Pages
+1. Back up the current repository contents.
+2. Copy `index.html` and the complete `assets/` folder to the repository root.
+3. Commit and push to the branch configured for GitHub Pages.
+4. Verify the live site on desktop and mobile, including the portrait and CV download link.
 
-## 🌐 Portfolio Website
+No hosting upgrade or paid service is required for GitHub Pages.
 
-**Explore my portfolio:**  
-https://timmerjamshed.github.io/PersonalPortfolio/
-
-## 🛠️ Technical Skills
-
-- **Cloud:** AWS EC2, VPC, Security Groups, S3, RDS
-- **Operating Systems:** Linux, Ubuntu, Rocky Linux
-- **Containers:** Docker, Docker Compose
-- **CI/CD:** Jenkins, GitHub Actions, GitHub Webhooks
-- **Monitoring:** Prometheus, Grafana, cAdvisor, PromQL
-- **Web & Backend:** Python, Flask, Django, REST APIs
-- **Database:** PostgreSQL, MySQL
-- **Web Server:** Nginx, Gunicorn
-- **Version Control:** Git, GitHub
-
-## 🚀 Engineering Projects
-
-### 1. Multi-Container IT Asset Management System
-- Built a containerized application using Flask and PostgreSQL.
-- Configured Docker Compose services, networking, volumes, and health checks.
-- Used Nginx as a reverse proxy.
-- Implemented REST API functionality.
-
-Repository: https://github.com/timmerjamshed/docker-compose-it-asset-management
-
-### 2. Automated CI/CD Deployment Pipeline
-- Configured Jenkins with GitHub Webhooks.
-- Automated application deployment to AWS EC2.
-- Worked with Composer, database migrations, cache clearing, and service restarts.
-
-Repository: https://github.com/timmerjamshed/assessment-app
-
-### 3. Container Monitoring & Observability
-- Set up Prometheus, Grafana, and cAdvisor.
-- Monitored container CPU, memory, and network metrics.
-- Used PromQL and Grafana dashboards to explore system performance.
-
-### 4. AWS Application Deployment
-- Deployed web applications on AWS EC2.
-- Configured Linux, Nginx, and Gunicorn.
-- Worked with application networking and AWS security groups.
-
-## 💼 Professional Experience
-
-**IT Support Officer**  
-University of Lahore Teaching Hospital | February 2024 – Present
-
-**Admin Officer**  
-University of Lahore Teaching Hospital | April 2022 – January 2024
-
-## 🎓 Education
-
-**Bachelor of Science in Information Technology**  
-Bahauddin Zakariya University  
-CGPA: 3.52 / 4.00
-
-## 📫 Connect With Me
-
-- GitHub: https://github.com/timmerjamshed
-- Portfolio: https://timmerjamshed.github.io/PersonalPortfolio/
-- LinkedIn: https://www.linkedin.com/in/timmer-jamshed
-
-I'm interested in junior Cloud/DevOps opportunities, internships, and opportunities to work on real-world infrastructure and automation projects.
+## Accuracy notes
+- Employment title is shown as Admin Officer, University of Lahore Teaching Hospital.
+- Education and project details are transcribed from the supplied CV.
+- AWS Cloud Cost Optimizer is labelled a demo-data MVP; it is not described as a live AWS/Boto3 scanner.
+- The two Admin Officer date ranges are preserved as shown in the CV and should be confirmed before publishing.
