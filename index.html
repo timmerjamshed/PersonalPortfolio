@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Timmer Jamshed — Cloud infrastructure, Linux, AWS, Docker and DevOps projects.">
+<meta name="description" content="Timmer Jamshed — Cloud infrastructure, AWS, Linux, Docker, automation and DevOps projects.">
+<meta name="theme-color" content="#f6f5f0">
 <title>Timmer Jamshed | Cloud & Infrastructure</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,38 +14,56 @@
 
 <style>
 :root {
-  --paper: #f4f2ec;
-  --ink: #17212b;
-  --muted: #65717a;
-  --line: #d7d5cc;
-  --blue: #245bdb;
-  --teal: #0b777b;
-  --navy: #14283c;
+  --bg: #f6f5f0;
+  --white: #ffffff;
+  --ink: #172536;
+  --muted: #667482;
+  --blue: #245bd5;
+  --teal: #147b79;
+  --navy: #172d43;
+  --line: #dedfd9;
   --mono: 'DM Mono', monospace;
-  --sans: 'Manrope', Arial, sans-serif;
+  --sans: 'Manrope', sans-serif;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font: 15px/1.7 var(--sans);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.75;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
 
 .wrap {
-  width: min(1080px, calc(100% - 40px));
+  width: min(1080px, calc(100% - 44px));
   margin: auto;
 }
+
+/* NAVIGATION */
 
 .top {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: #f4f2ecef;
+  z-index: 20;
+  background: rgba(246,245,240,.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -59,7 +79,8 @@ a { color: inherit; text-decoration: none; }
 .brand {
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: .13em;
+  letter-spacing: .12em;
+  white-space: nowrap;
 }
 
 .brand b {
@@ -67,136 +88,181 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
   width: 34px;
   height: 34px;
+  margin-right: 9px;
   border: 1px solid var(--blue);
   color: var(--blue);
-  margin-right: 10px;
   font: 11px var(--mono);
 }
 
 nav {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 4px;
 }
 
-nav button, .cv {
-  border: 1px solid transparent;
+nav button {
+  border: 0;
   background: transparent;
-  padding: 10px 13px;
-  font: 700 11px var(--sans);
-  color: #45525b;
+  padding: 9px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-nav button:hover, nav button.active {
-  background: var(--navy);
-  color: white;
+nav button:hover,
+nav button.active {
+  color: var(--blue);
 }
 
 .cv {
+  background: var(--navy);
+  color: white;
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* PAGE SYSTEM */
+
+main {
+  min-height: 75vh;
+}
+
+.page {
+  display: none;
+  padding: 65px 0 80px;
+  animation: appear .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: .55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.eyebrow {
+  color: var(--blue);
+  font: 10px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.heading {
+  max-width: 760px;
+  font-size: clamp(32px, 4.5vw, 48px);
+  line-height: 1.17;
+  letter-spacing: -.055em;
+  margin: 0 0 16px;
+}
+
+.heading span,
+.hero h1 span {
+  color: var(--blue);
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 0 35px;
+}
+
+/* HOMEPAGE */
+
+.hero {
+  min-height: 535px;
+  display: grid;
+  grid-template-columns: 1.45fr .7fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 6vw, 67px);
+  line-height: 1.08;
+  letter-spacing: -.065em;
+  max-width: 660px;
+  margin: 0 0 23px;
+}
+
+.lead {
+  color: #586774;
+  font-size: 15px;
+  max-width: 570px;
+  line-height: 1.9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 17px;
+  background: var(--navy);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--navy);
+  cursor: pointer;
+}
+
+.btn.alt {
+  color: var(--navy);
+  background: transparent;
+}
+
+.btn:hover,
+.cv:hover {
   background: var(--blue);
   color: white;
   border-color: var(--blue);
 }
 
-main { min-height: calc(100vh - 145px); }
-
-.page {
-  display: none;
-  padding: 62px 0 76px;
-  animation: fade .22s ease;
-}
-
-.page.active { display: block; }
-
-@keyframes fade {
-  from { opacity: .5; transform: translateY(5px); }
-  to { opacity: 1; transform: none; }
-}
-
-.eyebrow {
-  font: 10px var(--mono);
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--blue);
-  margin-bottom: 16px;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.1fr .75fr;
-  gap: 65px;
-  align-items: center;
-  min-height: 570px;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 6vw, 70px);
-  line-height: 1.08;
-  letter-spacing: -.065em;
-  margin: 0 0 22px;
-}
-
-.hero h1 span, h2 span { color: var(--blue); }
-
-.lead {
-  font-size: 15px;
-  color: #52616b;
-  max-width: 590px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 27px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 16px;
-  background: var(--navy);
-  color: white;
-  font-size: 11px;
-  font-weight: 800;
-  border: 0;
-  cursor: pointer;
-}
-
-.btn.alt {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--ink);
-}
-
 .meta {
-  margin-top: 30px;
+  margin-top: 29px;
   color: var(--muted);
   font: 9px var(--mono);
-  letter-spacing: .1em;
+  letter-spacing: .08em;
 }
 
 .portrait {
-  max-width: 345px;
-  margin: auto;
+  width: 100%;
+  max-width: 245px;
+  justify-self: center;
   position: relative;
 }
 
 .portrait img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 24%;
-  padding: 10px;
-  background: #fff;
-  border: 1px solid #cbd2ce;
-  box-shadow: 14px 14px 0 #dfe5e1;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: 10px 10px 0 #e4e8e3;
 }
 
 .portrait small {
   display: block;
+  margin-top: 15px;
   text-align: right;
-  margin-top: 13px;
   color: var(--blue);
   font: 9px var(--mono);
   letter-spacing: .1em;
@@ -204,134 +270,151 @@ main { min-height: calc(100vh - 145px); }
 
 .stamp {
   position: absolute;
-  left: -25px;
-  bottom: 55px;
+  left: -22px;
+  bottom: 52px;
   background: var(--navy);
   color: white;
-  padding: 12px 15px;
+  padding: 10px 13px;
   font: 9px var(--mono);
-  letter-spacing: .1em;
+  letter-spacing: .08em;
 }
 
 .signal {
-  margin-top: 18px;
-  padding: 17px 20px;
   background: var(--navy);
-  color: #e9f0ed;
+  color: #edf3f2;
+  padding: 18px 23px;
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 14px;
   flex-wrap: wrap;
   font: 10px var(--mono);
-  letter-spacing: .1em;
+  letter-spacing: .08em;
 }
 
-.signal span { color: #72d5d0; }
-
-.heading {
-  font-size: clamp(30px, 4vw, 46px);
-  line-height: 1.15;
-  letter-spacing: -.05em;
-  margin: 0 0 15px;
+.signal span {
+  color: #82d4cf;
 }
 
-.intro {
-  color: var(--muted);
-  max-width: 720px;
-  margin-bottom: 30px;
-}
+/* CARDS */
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .card {
+  background: rgba(255,255,255,.6);
   border: 1px solid var(--line);
-  padding: 21px;
-  background: #ffffff70;
+  padding: 23px;
+  transition: border-color .2s, transform .2s;
+}
+
+.card:hover {
+  border-color: #a9bad8;
+  transform: translateY(-2px);
 }
 
 .card h3 {
   font-size: 15px;
-  margin: 0 0 7px;
+  margin: 0 0 8px;
 }
 
 .card p {
-  font-size: 12px;
   color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* PROJECTS */
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 28px;
+  align-items: center;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.type {
+  color: var(--teal);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+.project h3 {
+  font-size: 18px;
+  letter-spacing: -.025em;
+  margin: 7px 0;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 12px;
   margin: 0;
 }
 
 .tags {
   display: flex;
-  gap: 6px;
   flex-wrap: wrap;
+  gap: 6px;
   margin-top: 13px;
 }
 
 .tags span {
+  padding: 4px 8px;
+  background: #e9eee9;
+  color: #43535d;
   font: 9px var(--mono);
-  padding: 5px 7px;
-  background: #e8ece7;
-  color: #45545d;
-}
-
-.project {
-  display: grid;
-  grid-template-columns: 1fr 210px;
-  gap: 22px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-}
-
-.project h3 {
-  font-size: 17px;
-  margin: 4px 0 7px;
-}
-
-.project p {
-  font-size: 12px;
-  color: #59666e;
-  margin: 0;
-}
-
-.type {
-  font: 9px var(--mono);
-  color: var(--teal);
-  letter-spacing: .1em;
 }
 
 .project a {
   display: inline-block;
+  margin-top: 13px;
   color: var(--blue);
   font-size: 11px;
   font-weight: 800;
-  margin-top: 12px;
 }
 
 .diagram {
+  min-height: 130px;
+  padding: 18px;
   background: var(--navy);
-  color: #e9f0ed;
-  display: grid;
-  place-items: center;
-  padding: 15px;
-  font: 9px var(--mono);
+  color: #edf3f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  min-height: 115px;
+  font: 9px/1.9 var(--mono);
+  letter-spacing: .04em;
 }
 
-.diagram b { color: #72d5d0; }
+.diagram b {
+  color: #82d4cf;
+}
+
+/* EXPERIENCE */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
 
 .timeline {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
+  border-top: 2px solid var(--navy);
+  padding-top: 19px;
 }
 
 .timeline h3 {
-  margin: 0;
   font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.timeline b {
+  font-size: 12px;
 }
 
 .timeline p {
@@ -339,62 +422,106 @@ main { min-height: calc(100vh - 145px); }
   font-size: 12px;
 }
 
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-}
+/* CONTACT */
 
-.contact-list { border-top: 1px solid var(--line); }
+.contact-list {
+  border-top: 1px solid var(--line);
+  max-width: 720px;
+}
 
 .contact-list a {
   display: flex;
   justify-content: space-between;
-  padding: 14px 0;
+  gap: 15px;
+  padding: 15px 0;
   border-bottom: 1px solid var(--line);
   font-size: 12px;
 }
 
-.contact-list span {
-  font: 9px var(--mono);
+.contact-list a:hover {
   color: var(--blue);
 }
 
+.contact-list span {
+  color: var(--blue);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+
+/* FOOTER */
+
 footer {
   border-top: 1px solid var(--line);
-  padding: 18px 0;
+  padding: 20px 0;
   color: var(--muted);
   font: 9px var(--mono);
 }
 
-@media(max-width:700px) {
+@media(max-width: 760px) {
   .bar {
-    padding: 12px 0;
-    align-items: flex-start;
-    flex-direction: column;
+    padding: 13px 0;
+    flex-wrap: wrap;
   }
 
-  .bar nav { width: 100%; gap: 4px; }
+  .bar nav {
+    order: 3;
+    width: 100%;
+  }
 
-  .bar nav button { padding: 8px 9px; }
+  nav button {
+    padding: 8px 9px;
+  }
 
   .hero {
+    min-height: auto;
     grid-template-columns: 1fr;
-    gap: 35px;
-    padding-top: 25px;
+    gap: 40px;
+    padding: 20px 0 35px;
   }
 
-  .portrait { width: min(78%, 330px); }
+  .portrait {
+    max-width: 215px;
+  }
 
-  .grid, .split { grid-template-columns: 1fr; }
+  .grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
 
-  .project { grid-template-columns: 1fr; }
+  .project {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
 
-  .diagram { min-height: 75px; }
+  .diagram {
+    min-height: 95px;
+  }
 
-  .page { padding: 42px 0 55px; }
+  .page {
+    padding: 43px 0 55px;
+  }
 
-  .signal { font-size: 9px; }
+  .signal {
+    justify-content: flex-start;
+  }
+}
+
+@media(max-width: 420px) {
+  .wrap {
+    width: calc(100% - 30px);
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .cv {
+    margin-left: auto;
+  }
+
+  .brand {
+    font-size: 11px;
+  }
 }
 </style>
 </head>
@@ -403,11 +530,12 @@ footer {
 
 <header class="top">
   <div class="wrap bar">
+
     <a class="brand" href="#home" onclick="showPage('home');return false">
-      <b>TJ</b>TIMMER.
+      <b>TJ</b> TIMMER.
     </a>
 
-    <nav aria-label="Portfolio sections">
+    <nav aria-label="Main navigation">
       <button class="active" data-page="home">Home</button>
       <button data-page="about">About</button>
       <button data-page="projects">Projects</button>
@@ -416,47 +544,57 @@ footer {
       <button data-page="contact">Contact</button>
     </nav>
 
-    <a class="cv" href="assets/Timmer_Jamshed_CV.pdf" download>
+    <a class="cv" href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
       Download CV ↓
     </a>
+
   </div>
 </header>
 
 <main class="wrap">
 
+<!-- HOME -->
+
 <section class="page active" id="home">
+
   <div class="hero">
 
     <div>
-      <div class="eyebrow">Cloud infrastructure · Linux · Automation</div>
+      <div class="eyebrow">Cloud infrastructure / Linux / Automation</div>
 
-      <h1>Making cloud systems <span>work reliably.</span></h1>
+      <h1>Building systems that work <span>reliably.</span></h1>
 
       <p class="lead">
-        I'm Timmer Jamshed, an IT professional building practical experience
-        in AWS, Linux, Docker, CI/CD and observability. I learn by deploying
-        systems, troubleshooting what breaks, and documenting what works.
+        I'm Timmer Jamshed, an IT professional developing practical
+        experience in AWS, Linux, Docker, CI/CD and infrastructure monitoring.
+
+        I learn by deploying systems, troubleshooting what breaks,
+        and documenting what works.
       </p>
 
       <div class="actions">
         <button class="btn" onclick="showPage('projects')">
-          Explore projects →
+          Explore my projects →
         </button>
 
-        <a class="btn alt" href="assets/Timmer_Jamshed_CV.pdf" download>
-          Download CV ↓
+        <a class="btn alt"
+           href="assets/Timmer_Jamshed_CV.pdf"
+           target="_blank">
+          View my CV
         </a>
       </div>
 
       <div class="meta">
-        LAHORE, PAKISTAN · OPEN TO JUNIOR CLOUD / INFRASTRUCTURE OPPORTUNITIES
+        LAHORE, PAKISTAN · OPEN TO JUNIOR CLOUD & INFRASTRUCTURE ROLES
       </div>
     </div>
 
     <div class="portrait">
-      <img src="assets/timmer-jamshed.webp"
-           alt="Timmer Jamshed profile photograph"
-           width="900" height="1125">
+      <img
+        src="assets/timmer-jamshed.webp"
+        alt="Timmer Jamshed"
+        width="900"
+        height="1125">
 
       <div class="stamp">BUILD · DEPLOY · OBSERVE</div>
       <small>01 — TIMMER JAMSHED</small>
@@ -465,82 +603,100 @@ footer {
   </div>
 
   <div class="signal">
-    CURRENT FOCUS
+    CURRENT TECHNICAL FOCUS
     <span>AWS</span>
     <span>LINUX</span>
     <span>DOCKER</span>
     <span>CI/CD</span>
     <span>MONITORING</span>
   </div>
+
 </section>
 
+<!-- ABOUT -->
+
 <section class="page" id="about">
+
   <div class="eyebrow">01 / Profile</div>
 
-  <h2 class="heading">Operations roots. <span>Engineering direction.</span></h2>
+  <h2 class="heading">
+    Operations experience. <span>Engineering direction.</span>
+  </h2>
 
   <p class="intro">
-    I work in hospital administration and operations, while building my
-    technical path through hands-on cloud and infrastructure projects.
+    I work in hospital administration and operations while building
+    my technical career through hands-on cloud and infrastructure projects.
+    My focus is on understanding how systems are deployed, maintained,
+    monitored and improved.
   </p>
 
   <div class="grid">
 
     <article class="card">
-      <h3>How I work</h3>
+      <h3>My approach</h3>
       <p>
-        I care about clear documentation, repeatable steps, troubleshooting,
-        and understanding the operational impact of technical decisions.
+        I value clear documentation, repeatable processes, practical
+        troubleshooting and understanding the operational impact
+        of technical decisions.
       </p>
     </article>
 
     <article class="card">
-      <h3>What I'm building toward</h3>
+      <h3>Career direction</h3>
       <p>
-        Cloud Engineering, Linux Administration, Infrastructure Support
-        and junior DevOps opportunities.
+        Cloud Engineering, Linux Administration, AWS Support,
+        Infrastructure Operations and junior DevOps roles.
       </p>
     </article>
 
     <article class="card">
       <h3>Education</h3>
       <p>
-        BS Information Technology — Bahauddin Zakariya University,
+        BS Information Technology — Bahauddin Zakariya University.
         2014–2019. CGPA 3.52 / 4.00.
       </p>
     </article>
 
     <article class="card">
-      <h3>Professional development</h3>
+      <h3>Technical development</h3>
       <p>
-        Cloud Computing Fundamentals, University of Lahore – eLumni (2024),
-        three-month course covering cloud/DevOps principles, virtualisation,
+        Cloud Computing Fundamentals, University of Lahore – eLumni (2024).
+        Three-month course covering cloud concepts, virtualisation,
         containers, Kubernetes and Microsoft Azure.
       </p>
     </article>
 
   </div>
+
 </section>
 
-<section class="page" id="projects">
-  <div class="eyebrow">02 / Selected work</div>
+<!-- PROJECTS -->
 
-  <h2 class="heading">Projects built through <span>practice.</span></h2>
+<section class="page" id="projects">
+
+  <div class="eyebrow">02 / Selected engineering work</div>
+
+  <h2 class="heading">
+    Practical projects. <span>Real learning.</span>
+  </h2>
 
   <p class="intro">
-    Practical learning artifacts. Open each repository to inspect code
-    and documentation.
+    These projects demonstrate the infrastructure concepts,
+    deployment workflows and tools I've explored through hands-on work.
+    Each repository contains further implementation details.
   </p>
 
   <article class="project">
+
     <div>
-      <div class="type">AWS · HIGH AVAILABILITY · SCALING</div>
+      <div class="type">AWS / HIGH AVAILABILITY / SCALING</div>
+
       <h3>Scalable Django Infrastructure on AWS</h3>
 
       <p>
-        Deployed a Django application using EC2, an Application Load Balancer
-        and Auto Scaling Group; explored traffic distribution, instance
-        health and capacity changes.
+        Deployed a Django application using EC2, an Application Load
+        Balancer and an Auto Scaling Group. Explored traffic distribution,
+        instance health and infrastructure scaling.
       </p>
 
       <div class="tags">
@@ -549,25 +705,30 @@ footer {
       </div>
 
       <a href="https://github.com/timmerjamshed/Scalable-Django-Infrastructure-on-AWS"
-         target="_blank" rel="noreferrer">View repository ↗</a>
+         target="_blank" rel="noopener">
+        Explore repository ↗
+      </a>
     </div>
 
     <div class="diagram">
-      INCOMING TRAFFIC<br>↓<br>
+      USERS<br>↓<br>
       <b>APPLICATION LOAD BALANCER</b><br>↓<br>
-      EC2 · EC2<br>AUTO SCALING GROUP
+      EC2 INSTANCE GROUP
     </div>
+
   </article>
 
   <article class="project">
+
     <div>
-      <div class="type">CI/CD · AUTOMATED DEPLOYMENT</div>
+      <div class="type">CI/CD / AUTOMATED DEPLOYMENT</div>
+
       <h3>Jenkins + GitHub Webhook Pipeline</h3>
 
       <p>
-        Connected GitHub push events to Jenkins to trigger Laravel deployment
-        on AWS EC2, including dependency installation, cache clearing,
-        migrations and service restart.
+        Connected GitHub push events to Jenkins to trigger a Laravel
+        deployment on AWS EC2, including dependency installation,
+        cache clearing, migrations and service restart.
       </p>
 
       <div class="tags">
@@ -576,25 +737,30 @@ footer {
       </div>
 
       <a href="https://github.com/timmerjamshed/assessment-app"
-         target="_blank" rel="noreferrer">View repository ↗</a>
+         target="_blank" rel="noopener">
+        Explore repository ↗
+      </a>
     </div>
 
     <div class="diagram">
       GITHUB PUSH<br>↓<br>
       <b>JENKINS PIPELINE</b><br>↓<br>
-      AWS EC2 · LARAVEL
+      AWS EC2 / DEPLOYMENT
     </div>
+
   </article>
 
   <article class="project">
+
     <div>
-      <div class="type">CONTAINERS · APPLICATION DELIVERY</div>
+      <div class="type">CONTAINERS / APPLICATION DELIVERY</div>
+
       <h3>Multi-Container IT Asset Management</h3>
 
       <p>
-        Built a Flask API, PostgreSQL database and Nginx reverse proxy
-        using Docker Compose, with service networking, persistent volumes
-        and health checks.
+        Worked with a Flask API, PostgreSQL database and Nginx reverse
+        proxy using Docker Compose, exploring service networking,
+        persistent volumes and health checks.
       </p>
 
       <div class="tags">
@@ -603,25 +769,30 @@ footer {
       </div>
 
       <a href="https://github.com/timmerjamshed/docker-compose-it-asset-management"
-         target="_blank" rel="noreferrer">View repository ↗</a>
+         target="_blank" rel="noopener">
+        Explore repository ↗
+      </a>
     </div>
 
     <div class="diagram">
       CLIENT<br>↓<br>
-      <b>NGINX PROXY</b><br>↓<br>
-      FLASK API + POSTGRES
+      <b>NGINX REVERSE PROXY</b><br>↓<br>
+      FLASK API / DATABASE
     </div>
+
   </article>
 
   <article class="project">
+
     <div>
-      <div class="type">OBSERVABILITY · CONTAINER METRICS</div>
+      <div class="type">OBSERVABILITY / CONTAINER METRICS</div>
+
       <h3>Container Monitoring Stack</h3>
 
       <p>
-        Deployed Prometheus, Grafana and cAdvisor to collect container CPU,
-        memory and network metrics; used PromQL and dashboards to inspect
-        workload behaviour.
+        Deployed Prometheus, Grafana and cAdvisor to collect container
+        CPU, memory and network metrics. Used PromQL and dashboards
+        to inspect workload behaviour.
       </p>
 
       <div class="tags">
@@ -630,7 +801,9 @@ footer {
       </div>
 
       <a href="https://github.com/timmerjamshed/docker-monitoring-lab"
-         target="_blank" rel="noreferrer">View repository ↗</a>
+         target="_blank" rel="noopener">
+        Explore repository ↗
+      </a>
     </div>
 
     <div class="diagram">
@@ -638,138 +811,167 @@ footer {
       <b>cADVISOR</b><br>↓<br>
       PROMETHEUS → GRAFANA
     </div>
+
   </article>
 
   <article class="project">
+
     <div>
-      <div class="type">PYTHON · FINOPS · TESTING</div>
-      <h3>AWS Cloud Cost Optimizer</h3>
+      <div class="type">PYTHON / FINOPS / AUTOMATION</div>
+
+      <h3>AWS Cloud Cost Guard</h3>
 
       <p>
-        Python rules engine reviews a sample AWS inventory and generates
-        JSON, CSV and HTML reports. This is a demo-data MVP, not a live
-        AWS scanner.
+        Developed a Python rules engine that analyses a sample AWS
+        inventory and generates JSON, CSV and HTML reports identifying
+        potential cost and configuration issues.
       </p>
 
       <div class="tags">
         <span>Python</span><span>pytest</span>
-        <span>JSON / CSV / HTML</span>
+        <span>JSON</span><span>CSV</span><span>HTML</span>
       </div>
 
-      <p><b>Verified run:</b> 13 sample resources · 6 findings · 4 tests passed.</p>
+      <p style="margin-top:12px">
+        <strong>Verified demo:</strong> 13 sample resources,
+        6 findings and 4 tests passed. Demo-data MVP, not a live AWS scanner.
+      </p>
 
       <a href="https://github.com/timmerjamshed/aws-cost-guard"
-         target="_blank" rel="noreferrer">View repository ↗</a>
+         target="_blank" rel="noopener">
+        Explore repository ↗
+      </a>
     </div>
 
     <div class="diagram">
       SAMPLE INVENTORY<br>↓<br>
       <b>PYTHON RULES ENGINE</b><br>↓<br>
-      FINDINGS + REPORTS
+      FINDINGS / REPORTS
     </div>
+
   </article>
+
 </section>
 
+<!-- SKILLS -->
+
 <section class="page" id="skills">
+
   <div class="eyebrow">03 / Technical toolkit</div>
 
-  <h2 class="heading">Tools behind the <span>work.</span></h2>
+  <h2 class="heading">
+    Tools I use to <span>solve problems.</span>
+  </h2>
 
   <p class="intro">
-    Grouped by the engineering problems they help solve.
-    No self-assigned skill percentages.
+    A practical overview of the technologies explored through
+    projects, labs and technical learning.
   </p>
 
   <div class="grid">
 
     <article class="card">
-      <h3>AWS & infrastructure</h3>
+      <h3>AWS & Cloud Infrastructure</h3>
       <p>
-        EC2, VPC, Security Groups, RDS, S3, Application Load Balancer,
-        Auto Scaling.
+        EC2, VPC, Security Groups, S3, RDS, Application Load Balancer,
+        Launch Templates and Auto Scaling.
       </p>
     </article>
 
     <article class="card">
-      <h3>Linux & web infrastructure</h3>
+      <h3>Linux & Web Infrastructure</h3>
       <p>
-        Ubuntu, Rocky Linux, Nginx, Gunicorn, DNS, TCP/IP,
-        reverse proxy fundamentals.
+        Ubuntu, Rocky Linux, Nginx, Gunicorn, system administration,
+        networking fundamentals and reverse proxies.
       </p>
     </article>
 
     <article class="card">
       <h3>Containers</h3>
       <p>
-        Docker, Compose, images, service networking,
-        persistent volumes, health checks.
+        Docker, Docker Compose, container images, service networking,
+        persistent volumes and health checks.
       </p>
     </article>
 
     <article class="card">
-      <h3>CI/CD & version control</h3>
+      <h3>CI/CD & Version Control</h3>
       <p>
-        Jenkins, GitHub Webhooks, Git, GitHub Actions fundamentals.
+        Jenkins, GitHub Webhooks, Git and GitHub Actions fundamentals.
       </p>
     </article>
 
     <article class="card">
-      <h3>Monitoring</h3>
+      <h3>Monitoring & Observability</h3>
       <p>
-        Prometheus, Grafana, cAdvisor, PromQL queries and dashboards.
+        Prometheus, Grafana, cAdvisor, PromQL, metrics collection
+        and monitoring dashboards.
       </p>
     </article>
 
     <article class="card">
-      <h3>Application & data</h3>
+      <h3>Programming & Databases</h3>
       <p>
-        Python scripting, Flask, Django, React deployment,
-        Laravel exposure, PostgreSQL, MySQL, REST APIs.
+        Python scripting, Flask, Django, Laravel exposure,
+        PostgreSQL, MySQL and REST APIs.
       </p>
     </article>
 
   </div>
+
 </section>
 
-<section class="page" id="experience">
-  <div class="eyebrow">04 / Background</div>
+<!-- EXPERIENCE -->
 
-  <h2 class="heading">Professional experience & <span>education.</span></h2>
+<section class="page" id="experience">
+
+  <div class="eyebrow">04 / Professional background</div>
+
+  <h2 class="heading">
+    Experience, education <span>& development.</span>
+  </h2>
 
   <div class="split">
 
-    <div class="timeline">
+    <article class="timeline">
       <h3>Admin Officer</h3>
       <b>University of Lahore Teaching Hospital</b>
 
       <p>April 2022 – January 2024 · February 2024 – Present</p>
 
       <p>
-        Administrative and documentation workflows, coordination across
-        departments, and day-to-day operational follow-through.
+        Administrative and documentation workflows, coordination
+        across departments, and day-to-day operational follow-through
+        in a hospital environment.
       </p>
-    </div>
+    </article>
 
-    <div class="timeline">
+    <article class="timeline">
       <h3>BS Information Technology</h3>
       <b>Bahauddin Zakariya University</b>
 
       <p>2014–2019 · CGPA 3.52 / 4.00</p>
 
       <p>
-        Relevant coursework: Database Systems, Data Warehousing and Mining,
-        System Integration and Architecture, Operating Systems,
-        Computer Networks and Data Structures.
+        Relevant coursework: Database Systems, Data Warehousing
+        and Mining, System Integration and Architecture,
+        Operating Systems, Computer Networks and Data Structures.
       </p>
-    </div>
+    </article>
 
   </div>
+
 </section>
 
+<!-- CONTACT -->
+
 <section class="page" id="contact">
+
   <div class="eyebrow">05 / Contact</div>
 
-  <h2 class="heading">Let's build something <span>reliable.</span></h2>
+  <h2 class="heading">
+    Let's build something <span>reliable.</span>
+  </h2>
 
   <p class="intro">
     I'm interested in junior Cloud Engineering, Linux Administration,
@@ -780,36 +982,48 @@ footer {
   <div class="contact-list">
 
     <a href="mailto:tamarjamshid@gmail.com">
-      <span>EMAIL</span>tamarjamshid@gmail.com ↗
+      <span>EMAIL</span>
+      tamarjamshid@gmail.com ↗
     </a>
 
     <a href="https://www.linkedin.com/in/timmer-jamshed"
-       target="_blank" rel="noreferrer">
-      <span>LINKEDIN</span>Connect professionally ↗
+       target="_blank" rel="noopener">
+      <span>LINKEDIN</span>
+      Connect professionally ↗
     </a>
 
     <a href="https://github.com/timmerjamshed"
-       target="_blank" rel="noreferrer">
-      <span>GITHUB</span>Explore repositories ↗
+       target="_blank" rel="noopener">
+      <span>GITHUB</span>
+      Explore repositories ↗
     </a>
 
-    <a href="assets/Timmer_Jamshed_CV.pdf" download>
-      <span>RESUME</span>Download CV ↓
+    <a href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
+      <span>RESUME</span>
+      View CV ↓
     </a>
 
   </div>
+
 </section>
 
 </main>
 
 <footer>
   <div class="wrap">
-    © <span id="year"></span> TIMMER JAMSHED · Built with HTML, CSS & JavaScript.
+    © <span id="year"></span> TIMMER JAMSHED
+    · Designed and built with HTML, CSS and JavaScript.
   </div>
 </footer>
 
 <script>
 function showPage(id) {
+  const selected = document.getElementById(id);
+
+  if (!selected || !selected.classList.contains('page')) {
+    return;
+  }
+
   document.querySelectorAll('.page').forEach(page => {
     page.classList.toggle('active', page.id === id);
   });
@@ -819,7 +1033,11 @@ function showPage(id) {
   });
 
   history.replaceState(null, '', '#' + id);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 }
 
 document.querySelectorAll('nav button').forEach(button => {
@@ -828,20 +1046,22 @@ document.querySelectorAll('nav button').forEach(button => {
   });
 });
 
-function loadHash() {
-  const id = location.hash.slice(1);
+function loadPageFromHash() {
+  const id = window.location.hash.replace('#', '');
 
-  if (document.getElementById(id)?.classList.contains('page')) {
+  if (id) {
     showPage(id);
   }
 }
 
-window.addEventListener('hashchange', loadHash);
+window.addEventListener('hashchange', loadPageFromHash);
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent =
+  new Date().getFullYear();
 
-loadHash();
+loadPageFromHash();
 </script>
 
 </body>
 </html>
+
