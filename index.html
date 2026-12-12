@@ -96,7 +96,8 @@ header {
   transition: color .2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
   color: var(--blue);
 }
 
@@ -112,6 +113,16 @@ header {
 
 .cv-button:hover {
   background: var(--blue);
+}
+
+/* PAGE NAVIGATION */
+
+main > section {
+  display: none;
+}
+
+main > section.active-page {
+  display: block;
 }
 
 /* HOMEPAGE */
@@ -195,15 +206,17 @@ header {
   letter-spacing: .06em;
 }
 
-/* PHOTO */
+/* CIRCULAR PROFILE PHOTO */
 
 .photo-frame {
   width: 270px;
-  height: 315px;
+  height: 270px;
   justify-self: end;
   padding: 7px;
   background: white;
   border: 1px solid #d8e1e9;
+  border-radius: 50%;
+  overflow: hidden;
   box-shadow: 0 14px 38px rgba(23,49,74,.09);
 }
 
@@ -213,6 +226,7 @@ header {
   display: block;
   object-fit: cover;
   object-position: center 25%;
+  border-radius: 50%;
 }
 
 /* TECHNICAL FOCUS */
@@ -293,6 +307,8 @@ header {
   margin: 0;
 }
 
+/* PROJECTS */
+
 .project {
   display: grid;
   grid-template-columns: minmax(0,1fr) 220px;
@@ -359,6 +375,8 @@ header {
   font-weight: 500;
 }
 
+/* SKILLS */
+
 .skill-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0,1fr));
@@ -382,6 +400,8 @@ header {
   font-size: 11px;
   margin: 0;
 }
+
+/* EXPERIENCE */
 
 .timeline {
   padding: 22px 0;
@@ -411,6 +431,8 @@ header {
   font-size: 12px;
 }
 
+/* EDUCATION */
+
 .education-card {
   max-width: 680px;
   padding: 23px;
@@ -429,6 +451,8 @@ header {
   font-size: 12px;
   margin: 5px 0;
 }
+
+/* CONTACT */
 
 .contact-box {
   max-width: 700px;
@@ -483,6 +507,7 @@ footer {
     order: 3;
     width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero {
@@ -492,7 +517,7 @@ footer {
 
   .photo-frame {
     width: 225px;
-    height: 275px;
+    height: 225px;
   }
 }
 
@@ -513,7 +538,7 @@ footer {
 
   .photo-frame {
     width: 205px;
-    height: 245px;
+    height: 205px;
     justify-self: start;
   }
 
@@ -539,6 +564,10 @@ footer {
   .project-visual {
     max-width: 100%;
   }
+
+  .nav-links {
+    gap: 12px;
+  }
 }
 </style>
 </head>
@@ -559,19 +588,18 @@ footer {
       <a href="#contact">Contact</a>
     </nav>
 
-    <a class="cv-button" href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
+    <a class="cv-button" href="assets/Timmer_Jamshed_CV.pdf" target="_blank" rel="noopener">
       Download CV ↓
     </a>
 
   </div>
 </header>
 
-
 <main>
 
   <!-- HOME PAGE -->
 
-  <section class="container" id="home">
+  <section class="container active-page" id="home">
 
     <div class="hero">
 
@@ -600,6 +628,7 @@ footer {
 
           <a href="assets/Timmer_Jamshed_CV.pdf"
              target="_blank"
+             rel="noopener"
              class="button outline">
             View my CV
           </a>
@@ -631,7 +660,6 @@ footer {
     </div>
 
   </section>
-
 
   <!-- ABOUT -->
 
@@ -670,7 +698,6 @@ footer {
     </div>
   </section>
 
-
   <!-- PROJECTS -->
 
   <section class="content-section" id="projects">
@@ -698,7 +725,7 @@ footer {
             <span>EC2</span><span>ALB</span><span>Auto Scaling</span>
             <span>Django</span><span>Nginx</span>
           </div>
-          <a class="project-link" href="https://github.com/timmerjamshed/Scalable-Django-Infrastructure-on-AWS" target="_blank">
+          <a class="project-link" href="https://github.com/timmerjamshed/Scalable-Django-Infrastructure-on-AWS" target="_blank" rel="noopener">
             VIEW PROJECT REPOSITORY ↗
           </a>
         </div>
@@ -722,7 +749,7 @@ footer {
             <span>Jenkins</span><span>GitHub Webhooks</span>
             <span>AWS EC2</span><span>Laravel</span>
           </div>
-          <a class="project-link" href="https://github.com/timmerjamshed/assessment-app" target="_blank">
+          <a class="project-link" href="https://github.com/timmerjamshed/assessment-app" target="_blank" rel="noopener">
             VIEW PROJECT REPOSITORY ↗
           </a>
         </div>
@@ -746,7 +773,7 @@ footer {
             <span>Docker Compose</span><span>Flask</span>
             <span>PostgreSQL</span><span>Nginx</span>
           </div>
-          <a class="project-link" href="https://github.com/timmerjamshed/docker-compose-it-asset-management" target="_blank">
+          <a class="project-link" href="https://github.com/timmerjamshed/docker-compose-it-asset-management" target="_blank" rel="noopener">
             VIEW PROJECT REPOSITORY ↗
           </a>
         </div>
@@ -770,7 +797,7 @@ footer {
             <span>Prometheus</span><span>Grafana</span>
             <span>cAdvisor</span><span>PromQL</span>
           </div>
-          <a class="project-link" href="https://github.com/timmerjamshed/docker-monitoring-lab" target="_blank">
+          <a class="project-link" href="https://github.com/timmerjamshed/docker-monitoring-lab" target="_blank" rel="noopener">
             VIEW PROJECT REPOSITORY ↗
           </a>
         </div>
@@ -798,7 +825,7 @@ footer {
             Demo-data MVP: 13 sample resources, 6 findings and 4 tests
             passed. Not a live AWS scanner.
           </p>
-          <a class="project-link" href="https://github.com/timmerjamshed/aws-cost-guard" target="_blank">
+          <a class="project-link" href="https://github.com/timmerjamshed/aws-cost-guard" target="_blank" rel="noopener">
             VIEW PROJECT REPOSITORY ↗
           </a>
         </div>
@@ -811,7 +838,6 @@ footer {
 
     </div>
   </section>
-
 
   <!-- SKILLS -->
 
@@ -861,8 +887,7 @@ footer {
     </div>
   </section>
 
-
-  <!-- EXPERIENCE -->
+  <!-- EXPERIENCE AND EDUCATION -->
 
   <section class="content-section" id="experience">
     <div class="container">
@@ -886,28 +911,20 @@ footer {
         </p>
       </article>
 
-    </div>
-  </section>
+      <div style="margin-top:55px;">
+        <div class="section-label">05 / EDUCATION</div>
+        <h2 class="section-title">Academic background.</h2>
 
-
-  <!-- EDUCATION -->
-
-  <section class="content-section" id="education">
-    <div class="container">
-
-      <div class="section-label">05 / EDUCATION</div>
-      <h2 class="section-title">Academic background.</h2>
-
-      <div class="education-card">
-        <h3>Bachelor of Science in Information Technology</h3>
-        <p>Bahauddin Zakariya University</p>
-        <p>2014 – 2019</p>
-        <p><strong>CGPA: 3.52 / 4.00</strong></p>
+        <div class="education-card" style="margin-top:25px;">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p>Bahauddin Zakariya University</p>
+          <p>2014 – 2019</p>
+          <p><strong>CGPA: 3.52 / 4.00</strong></p>
+        </div>
       </div>
 
     </div>
   </section>
-
 
   <!-- CONTACT -->
 
@@ -928,9 +945,9 @@ footer {
         <p>Explore my technical work or connect with me online.</p>
 
         <div class="contact-links">
-          <a href="https://github.com/timmerjamshed" target="_blank">GITHUB ↗</a>
-          <a href="https://www.linkedin.com/in/timmer-jamshed" target="_blank">LINKEDIN ↗</a>
-          <a href="assets/Timmer_Jamshed_CV.pdf" target="_blank">MY CV ↗</a>
+          <a href="https://github.com/timmerjamshed" target="_blank" rel="noopener">GITHUB ↗</a>
+          <a href="https://www.linkedin.com/in/timmer-jamshed" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          <a href="assets/Timmer_Jamshed_CV.pdf" target="_blank" rel="noopener">MY CV ↗</a>
         </div>
       </div>
 
@@ -938,7 +955,6 @@ footer {
   </section>
 
 </main>
-
 
 <footer>
   <div class="container footer-content">
@@ -948,16 +964,91 @@ footer {
 </footer>
 
 <script>
+/* FOOTER YEAR */
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+/* PAGE NAVIGATION */
+
+const pageSections = document.querySelectorAll("main > section");
+
+function showPage(page, updateHistory = true) {
+
+  const validPages = [
+    "home",
+    "about",
+    "projects",
+    "skills",
+    "experience",
+    "contact"
+  ];
+
+  if (!validPages.includes(page)) {
+    page = "home";
+  }
+
+  pageSections.forEach(section => {
+    section.classList.toggle(
+      "active-page",
+      section.id === page
+    );
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    const linkPage = link.getAttribute("href").substring(1);
+
+    if (linkPage === page) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  if (updateHistory) {
+    history.pushState({ page: page }, "", "#" + page);
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "auto"
+  });
+}
+
+/* HANDLE ALL INTERNAL NAVIGATION LINKS */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+  link.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    const page = this.getAttribute("href").substring(1);
+
+    showPage(page);
+
+  });
+
+});
+
+/* BROWSER BACK AND FORWARD */
+
+window.addEventListener("popstate", function() {
+
+  const page = window.location.hash.substring(1) || "home";
+
+  showPage(page, false);
+
+});
+
+/* LOAD THE CORRECT PAGE */
+
+const initialPage = window.location.hash.substring(1) || "home";
+
+showPage(initialPage, false);
 </script>
 
 </body>
 </html>
-
-
-
-
-
 
 
