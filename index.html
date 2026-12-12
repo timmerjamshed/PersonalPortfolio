@@ -1,952 +1,1191 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Timmer Jamshed — Cloud infrastructure, AWS, Linux, Docker and DevOps projects.">
-<title>Timmer Jamshed | Cloud & Infrastructure</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #f7f8fa;
-  --white: #ffffff;
-  --ink: #172536;
-  --muted: #687787;
-  --blue: #285bd4;
-  --teal: #16827d;
-  --navy: #172d43;
-  --line: #e2e7ed;
-  --mono: 'DM Mono', monospace;
-  --sans: 'Manrope', sans-serif;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-a { color: inherit; text-decoration: none; }
-
-.wrap {
-  width: min(1080px, calc(100% - 44px));
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(255,255,255,.96);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-
-.bar {
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  white-space: nowrap;
-}
-
-.brand b {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  margin-right: 8px;
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  font: 11px var(--mono);
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-nav button {
-  border: 0;
-  background: transparent;
-  padding: 9px 10px;
-  color: var(--muted);
-  font: 700 11px var(--sans);
-  cursor: pointer;
-}
-
-nav button:hover,
-nav button.active { color: var(--blue); }
-
-.cv {
-  background: var(--navy);
-  color: white;
-  padding: 10px 14px;
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-/* PAGE NAVIGATION */
-
-main { min-height: 75vh; }
-
-.page {
-  display: none;
-  padding: 65px 0 80px;
-  animation: appear .25s ease;
-}
-
-.page.active { display: block; }
-
-@keyframes appear {
-  from { opacity: .5; transform: translateY(5px); }
-  to { opacity: 1; transform: none; }
-}
-
-.eyebrow {
-  color: var(--blue);
-  font: 10px var(--mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  margin-bottom: 17px;
-}
-
-.heading {
-  max-width: 760px;
-  font-size: clamp(32px, 4.5vw, 48px);
-  line-height: 1.17;
-  letter-spacing: -.055em;
-  margin: 0 0 16px;
-}
-
-.heading span,
-.hero h1 span { color: var(--blue); }
-
-.intro {
-  color: var(--muted);
-  max-width: 700px;
-  margin: 0 0 35px;
-}
-
-/* HOMEPAGE */
-
-.hero {
-  min-height: 490px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  align-items: center;
-  gap: 65px;
-  padding: 25px 0 45px;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 5.5vw, 62px);
-  line-height: 1.12;
-  letter-spacing: -.06em;
-  max-width: 650px;
-  margin: 0 0 22px;
-}
-
-.lead {
-  color: #586774;
-  font-size: 15px;
-  max-width: 590px;
-  line-height: 1.9;
-}
-
-/* MEDIUM PROFESSIONAL PHOTO */
-
-.portrait {
-  width: 220px;
-  height: 220px;
-  justify-self: center;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 4px solid white;
-  box-shadow: 0 8px 28px rgba(23,45,67,.12);
-  background: #e8edf3;
-}
-
-.portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 11px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 17px;
-  background: var(--navy);
-  color: white;
-  font-size: 11px;
-  font-weight: 800;
-  border: 1px solid var(--navy);
-  cursor: pointer;
-  font-family: var(--sans);
-}
-
-.btn.alt {
-  color: var(--navy);
-  background: transparent;
-}
-
-.btn:hover,
-.cv:hover {
-  background: var(--blue);
-  color: white;
-  border-color: var(--blue);
-}
-
-.meta {
-  margin-top: 29px;
-  color: var(--muted);
-  font: 9px var(--mono);
-  letter-spacing: .08em;
-}
-
-.signal {
-  background: var(--navy);
-  color: #edf3f2;
-  padding: 18px 23px;
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  font: 10px var(--mono);
-  letter-spacing: .08em;
-}
-
-.signal span { color: #82d4cf; }
-
-/* CARDS */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.card {
-  background: white;
-  border: 1px solid var(--line);
-  padding: 23px;
-  transition: border-color .2s, transform .2s;
-}
-
-.card:hover {
-  border-color: #a9bad8;
-  transform: translateY(-2px);
-}
-
-.card h3 {
-  font-size: 15px;
-  margin: 0 0 8px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0;
-}
-
-/* PROJECTS */
-
-.project {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 28px;
-  align-items: center;
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-}
-
-.type {
-  color: var(--teal);
-  font: 9px var(--mono);
-  letter-spacing: .1em;
-}
-
-.project h3 {
-  font-size: 18px;
-  letter-spacing: -.025em;
-  margin: 7px 0;
-}
-
-.project p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 0;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 13px;
-}
-
-.tags span {
-  padding: 4px 8px;
-  background: #edf1f5;
-  color: #43535d;
-  font: 9px var(--mono);
-}
-
-.project a {
-  display: inline-block;
-  margin-top: 13px;
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.diagram {
-  min-height: 130px;
-  padding: 18px;
-  background: var(--navy);
-  color: #edf3f2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font: 9px/1.9 var(--mono);
-  letter-spacing: .04em;
-}
-
-.diagram b { color: #82d4cf; }
-
-/* EXPERIENCE */
-
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-
-.timeline {
-  border-top: 2px solid var(--navy);
-  padding-top: 19px;
-}
-
-.timeline h3 {
-  font-size: 17px;
-  margin: 0 0 5px;
-}
-
-.timeline b { font-size: 12px; }
-
-.timeline p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* CONTACT */
-
-.contact-list {
-  border-top: 1px solid var(--line);
-  max-width: 720px;
-}
-
-.contact-list a {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
-}
-
-.contact-list a:hover { color: var(--blue); }
-
-.contact-list span {
-  color: var(--blue);
-  font: 9px var(--mono);
-  letter-spacing: .1em;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 20px 0;
-  color: var(--muted);
-  font: 9px var(--mono);
-}
-
-/* MOBILE */
-
-@media(max-width: 760px) {
-  .bar {
-    padding: 13px 0;
-    flex-wrap: wrap;
-  }
-
-  .bar nav {
-    order: 3;
-    width: 100%;
-  }
-
-  nav button { padding: 8px 9px; }
-
-  .hero {
-    min-height: auto;
-    grid-template-columns: 1fr;
-    gap: 25px;
-    padding: 35px 0;
-  }
-
-  .portrait {
-    width: 175px;
-    height: 175px;
-    justify-self: start;
-  }
-
-  .grid,
-  .split { grid-template-columns: 1fr; }
-
-  .project {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .diagram { min-height: 95px; }
-
-  .page { padding: 43px 0 55px; }
-
-  .signal { justify-content: flex-start; }
-}
-
-@media(max-width: 420px) {
-  .wrap { width: calc(100% - 30px); }
-  .hero h1 { font-size: 41px; }
-  .cv { margin-left: auto; }
-  .brand { font-size: 11px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Timmer Jamshed — Cloud infrastructure, AWS, Linux, Docker, automation and DevOps projects.">
+
+  <title>Timmer Jamshed | Cloud & Infrastructure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #f8f9fb;
+      --surface: #ffffff;
+      --text: #182536;
+      --muted: #697787;
+      --blue: #285bd4;
+      --line: #e4e8ed;
+      --navy: #172d43;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248,249,251,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navigation {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .header-button {
+      padding: 10px 15px;
+      background: var(--navy);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .header-button:hover {
+      background: var(--blue);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: center;
+      gap: 80px;
+      padding: 75px 0 85px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(43px, 5.5vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -.065em;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      max-width: 590px;
+      margin-top: 25px;
+      color: #647282;
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .button.secondary:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .hero-location {
+      margin-top: 30px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+
+    /* PROFILE IMAGE */
+
+    .portrait {
+      width: 280px;
+      height: 320px;
+      justify-self: end;
+      overflow: hidden;
+      background: #e7e7e7;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    /* TECHNICAL STRIP */
+
+    .technical-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .technical-strip strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .technical-strip span {
+      color: var(--blue);
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      margin-bottom: 16px;
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(31px, 4vw, 45px);
+      line-height: 1.2;
+      letter-spacing: -.05em;
+    }
+
+    .section-title span {
+      color: var(--blue);
+    }
+
+    .section-intro {
+      max-width: 700px;
+      margin: 18px 0 38px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .about-card {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .about-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .about-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* PROJECTS */
+
+    .project {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 235px;
+      align-items: center;
+      gap: 45px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .project-category {
+      color: #16827d;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    .project h3 {
+      margin: 8px 0;
+      font-size: 19px;
+      letter-spacing: -.025em;
+    }
+
+    .project-description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .tags span {
+      padding: 4px 8px;
+      background: #edf1f5;
+      color: #475767;
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .architecture {
+      min-height: 135px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--navy);
+      color: #edf3f2;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    .architecture strong {
+      color: #83d4cf;
+      font-weight: 500;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 23px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .skill-card h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 35px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-date {
+      color: var(--blue);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .experience-item h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+    }
+
+    .experience-item h4 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .experience-item p {
+      max-width: 620px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* EDUCATION */
+
+    .education-card {
+      max-width: 700px;
+      padding: 25px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .education-card h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .education-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* CONTACT */
+
+    .contact-panel {
+      max-width: 740px;
+      padding: 28px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 23px;
+    }
+
+    .contact-links a {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .contact-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 24px 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .navigation {
+        flex-wrap: wrap;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 35px;
+      }
+
+      .portrait {
+        width: 240px;
+        height: 285px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: calc(100% - 34px);
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 45px 0 50px;
+      }
+
+      .portrait {
+        width: 205px;
+        height: 235px;
+        justify-self: start;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .technical-strip {
+        gap: 13px;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .about-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .architecture {
+        min-height: 105px;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .header-button {
+        margin-left: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="top">
-  <div class="wrap bar">
+  <!-- NAVIGATION -->
 
-    <a class="brand" href="#home"
-       onclick="showPage('home'); return false;">
-      <b>TJ</b> TIMMER.
-    </a>
+  <header class="header">
+    <div class="container navigation">
 
-    <nav aria-label="Main navigation">
-      <button class="active" data-page="home">Home</button>
-      <button data-page="about">About</button>
-      <button data-page="projects">Projects</button>
-      <button data-page="skills">Skills</button>
-      <button data-page="experience">Experience</button>
-      <button data-page="contact">Contact</button>
-    </nav>
-
-    <a class="cv" href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
-      Download CV ↓
-    </a>
-
-  </div>
-</header>
-
-<main class="wrap">
-
-<!-- HOME -->
-
-<section class="page active" id="home">
-
-  <div class="hero">
-
-    <div>
-      <div class="eyebrow">
-        Cloud infrastructure / Linux / Automation
-      </div>
-
-      <h1>Building systems that work <span>reliably.</span></h1>
-
-      <p class="lead">
-        I'm Timmer Jamshed, an IT professional developing practical
-        experience in AWS, Linux, Docker, CI/CD and infrastructure
-        monitoring. I learn by deploying systems, troubleshooting
-        what breaks, and documenting what works.
-      </p>
-
-      <div class="actions">
-        <button class="btn" onclick="showPage('projects')">
-          Explore my projects →
-        </button>
-
-        <a class="btn alt"
-           href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
-          View my CV
-        </a>
-      </div>
-
-      <div class="meta">
-        LAHORE, PAKISTAN · OPEN TO JUNIOR CLOUD & INFRASTRUCTURE ROLES
-      </div>
-    </div>
-
-    <div class="portrait">
-      <img
-        src="assets/IMG-20261202-WA8979.webp"
-        alt="Timmer Jamshed"
-        width="1600"
-        height="1600">
-    </div>
-
-  </div>
-
-  <div class="signal">
-    CURRENT TECHNICAL FOCUS
-    <span>AWS</span>
-    <span>LINUX</span>
-    <span>DOCKER</span>
-    <span>CI/CD</span>
-    <span>MONITORING</span>
-  </div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="page" id="about">
-
-  <div class="eyebrow">01 / Profile</div>
-
-  <h2 class="heading">
-    Operations experience. <span>Engineering direction.</span>
-  </h2>
-
-  <p class="intro">
-    I work in hospital administration and operations while building
-    my technical career through hands-on cloud and infrastructure
-    projects. My focus is on understanding how systems are deployed,
-    maintained, monitored and improved.
-  </p>
-
-  <div class="grid">
-
-    <article class="card">
-      <h3>My approach</h3>
-      <p>
-        I value clear documentation, repeatable processes, practical
-        troubleshooting and understanding the operational impact
-        of technical decisions.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Career direction</h3>
-      <p>
-        Cloud Engineering, Linux Administration, AWS Support,
-        Infrastructure Operations and junior DevOps roles.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Education</h3>
-      <p>
-        BS Information Technology — Bahauddin Zakariya University.
-        2014–2019. CGPA 3.52 / 4.00.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Technical development</h3>
-      <p>
-        Hands-on learning in AWS, Linux, Docker, CI/CD,
-        infrastructure monitoring and Python automation.
-      </p>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- PROJECTS -->
-
-<section class="page" id="projects">
-
-  <div class="eyebrow">02 / Selected engineering work</div>
-
-  <h2 class="heading">
-    Practical projects. <span>Real learning.</span>
-  </h2>
-
-  <p class="intro">
-    These projects demonstrate infrastructure concepts,
-    deployment workflows and tools explored through hands-on work.
-    Each repository contains further implementation details.
-  </p>
-
-  <article class="project">
-    <div>
-      <div class="type">AWS / HIGH AVAILABILITY / SCALING</div>
-      <h3>Scalable Django Infrastructure on AWS</h3>
-      <p>
-        Deployed a Django application using EC2, an Application Load
-        Balancer and an Auto Scaling Group. Explored traffic distribution,
-        instance health and infrastructure scaling.
-      </p>
-      <div class="tags">
-        <span>EC2</span><span>ALB</span><span>Auto Scaling</span>
-        <span>Django</span><span>Nginx</span>
-      </div>
-      <a href="https://github.com/timmerjamshed/Scalable-Django-Infrastructure-on-AWS"
-         target="_blank" rel="noopener">
-        Explore repository ↗
+      <a class="logo" href="#home">
+        TIMMER<span>.</span>
       </a>
-    </div>
-    <div class="diagram">
-      USERS<br>↓<br>
-      <b>APPLICATION LOAD BALANCER</b><br>↓<br>
-      EC2 INSTANCE GROUP
-    </div>
-  </article>
 
-  <article class="project">
-    <div>
-      <div class="type">CI/CD / AUTOMATED DEPLOYMENT</div>
-      <h3>Jenkins + GitHub Webhook Pipeline</h3>
-      <p>
-        Connected GitHub push events to Jenkins to trigger a Laravel
-        deployment on AWS EC2, including dependency installation,
-        cache clearing, migrations and service restart.
-      </p>
-      <div class="tags">
-        <span>Jenkins</span><span>GitHub Webhooks</span>
-        <span>AWS EC2</span><span>Laravel</span>
-      </div>
-      <a href="https://github.com/timmerjamshed/assessment-app"
-         target="_blank" rel="noopener">
-        Explore repository ↗
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="header-button"
+         href="assets/Timmer_Jamshed_CV.pdf"
+         target="_blank">
+        DOWNLOAD CV ↗
       </a>
-    </div>
-    <div class="diagram">
-      GITHUB PUSH<br>↓<br>
-      <b>JENKINS PIPELINE</b><br>↓<br>
-      AWS EC2 / DEPLOYMENT
-    </div>
-  </article>
 
-  <article class="project">
-    <div>
-      <div class="type">CONTAINERS / APPLICATION DELIVERY</div>
-      <h3>Multi-Container IT Asset Management</h3>
-      <p>
-        Worked with a Flask API, PostgreSQL database and Nginx reverse
-        proxy using Docker Compose, exploring service networking,
-        persistent volumes and health checks.
-      </p>
-      <div class="tags">
-        <span>Docker Compose</span><span>Flask</span>
-        <span>PostgreSQL</span><span>Nginx</span>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO / HOME -->
+
+    <section class="container" id="home">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            IT Professional · Cloud Infrastructure
+          </div>
+
+          <h1>
+            Hello, I'm Timmer Jamshed<span>.</span>
+            <br>
+            I build and deploy
+            <span>cloud solutions.</span>
+          </h1>
+
+          <p class="hero-description">
+            I am an IT professional developing practical experience
+            in AWS, Linux, Docker, CI/CD and infrastructure monitoring.
+            My approach is hands-on: building systems, troubleshooting
+            deployments and documenting what I learn.
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="button" href="#projects">
+              EXPLORE MY WORK →
+            </a>
+
+            <a class="button secondary"
+               href="assets/Timmer_Jamshed_CV.pdf"
+               target="_blank">
+              VIEW MY CV
+            </a>
+
+          </div>
+
+          <div class="hero-location">
+            BASED IN LAHORE, PAKISTAN · OPEN TO CLOUD & INFRASTRUCTURE ROLES
+          </div>
+
+        </div>
+
+        <div class="portrait">
+          <img
+            src="assets/IMG-20261202-WA8979.webp"
+            alt="Timmer Jamshed"
+            width="1600"
+            height="1600">
+        </div>
+
       </div>
-      <a href="https://github.com/timmerjamshed/docker-compose-it-asset-management"
-         target="_blank" rel="noopener">
-        Explore repository ↗
-      </a>
-    </div>
-    <div class="diagram">
-      CLIENT<br>↓<br>
-      <b>NGINX REVERSE PROXY</b><br>↓<br>
-      FLASK API / DATABASE
-    </div>
-  </article>
 
-  <article class="project">
-    <div>
-      <div class="type">OBSERVABILITY / CONTAINER METRICS</div>
-      <h3>Container Monitoring Stack</h3>
-      <p>
-        Deployed Prometheus, Grafana and cAdvisor to collect container
-        CPU, memory and network metrics. Used PromQL and dashboards
-        to inspect workload behaviour.
-      </p>
-      <div class="tags">
-        <span>Prometheus</span><span>Grafana</span>
-        <span>cAdvisor</span><span>PromQL</span>
+      <div class="technical-strip">
+        <strong>TECHNICAL FOCUS</strong>
+        <span>AWS</span>
+        <span>LINUX</span>
+        <span>DOCKER</span>
+        <span>CI/CD</span>
+        <span>MONITORING</span>
+        <span>PYTHON</span>
       </div>
-      <a href="https://github.com/timmerjamshed/docker-monitoring-lab"
-         target="_blank" rel="noopener">
-        Explore repository ↗
-      </a>
-    </div>
-    <div class="diagram">
-      CONTAINERS<br>↓<br>
-      <b>cADVISOR</b><br>↓<br>
-      PROMETHEUS → GRAFANA
-    </div>
-  </article>
 
-  <article class="project">
-    <div>
-      <div class="type">PYTHON / FINOPS / AUTOMATION</div>
-      <h3>AWS Cloud Cost Guard</h3>
-      <p>
-        Developed a Python rules engine that analyses a sample AWS
-        inventory and generates JSON, CSV and HTML reports identifying
-        potential cost and configuration issues.
-      </p>
-      <div class="tags">
-        <span>Python</span><span>pytest</span>
-        <span>JSON</span><span>CSV</span><span>HTML</span>
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="section-label">01 / About me</div>
+
+        <h2 class="section-title">
+          From operations to
+          <span>cloud engineering.</span>
+        </h2>
+
+        <p class="section-intro">
+          I currently work as an Admin Officer at University of Lahore
+          Teaching Hospital while developing my technical career in
+          cloud infrastructure and DevOps. My operational background
+          has helped me value reliability, documentation, coordination
+          and solving problems systematically.
+        </p>
+
+        <div class="about-grid">
+
+          <article class="about-card">
+            <h3>My technical direction</h3>
+            <p>
+              Building practical knowledge in cloud infrastructure,
+              Linux administration, AWS services, containerisation,
+              deployment automation and monitoring.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <h3>How I approach engineering</h3>
+            <p>
+              I prefer learning by building and troubleshooting.
+              I document my work, test changes and focus on understanding
+              how infrastructure behaves in real environments.
+            </p>
+          </article>
+
+        </div>
+
       </div>
-      <p style="margin-top:12px">
-        <strong>Verified demo:</strong> 13 sample resources,
-        6 findings and 4 tests passed. Demo-data MVP, not a live AWS scanner.
-      </p>
-      <a href="https://github.com/timmerjamshed/aws-cost-guard"
-         target="_blank" rel="noopener">
-        Explore repository ↗
-      </a>
+    </section>
+
+
+    <!-- EXPERIENCE -->
+
+    <section class="section" id="experience">
+      <div class="container">
+
+        <div class="section-label">02 / Experience</div>
+
+        <h2 class="section-title">
+          Professional <span>experience.</span>
+        </h2>
+
+        <p class="section-intro">
+          My professional background combines administrative
+          operations with continuous technical development.
+        </p>
+
+        <article class="experience-item">
+
+          <div class="experience-date">
+            CURRENT POSITION
+          </div>
+
+          <div>
+            <h3>Admin Officer</h3>
+            <h4>University of Lahore Teaching Hospital</h4>
+
+            <p>
+              Supporting administrative and documentation workflows,
+              coordinating across departments and contributing to
+              day-to-day operational processes in a hospital environment.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-label">03 / Selected work</div>
+
+        <h2 class="section-title">
+          Projects built through
+          <span>hands-on learning.</span>
+        </h2>
+
+        <p class="section-intro">
+          A selection of infrastructure, deployment, monitoring
+          and automation projects. Visit the repositories for
+          implementation details and documentation.
+        </p>
+
+
+        <article class="project">
+
+          <div>
+            <div class="project-category">
+              AWS / HIGH AVAILABILITY / SCALING
+            </div>
+
+            <h3>Scalable Django Infrastructure on AWS</h3>
+
+            <p class="project-description">
+              Deployed a Django application using EC2, an Application
+              Load Balancer and an Auto Scaling Group. Explored
+              traffic distribution, instance health and scaling.
+            </p>
+
+            <div class="tags">
+              <span>AWS EC2</span>
+              <span>ALB</span>
+              <span>Auto Scaling</span>
+              <span>Django</span>
+              <span>Nginx</span>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/timmerjamshed/Scalable-Django-Infrastructure-on-AWS"
+               target="_blank" rel="noopener">
+              VIEW PROJECT REPOSITORY ↗
+            </a>
+          </div>
+
+          <div class="architecture">
+            USERS
+            <br>↓<br>
+            <strong>APPLICATION LOAD BALANCER</strong>
+            <br>↓<br>
+            EC2 INSTANCE GROUP
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <div>
+            <div class="project-category">
+              CI/CD / AUTOMATED DEPLOYMENT
+            </div>
+
+            <h3>Jenkins + GitHub Webhook Pipeline</h3>
+
+            <p class="project-description">
+              Connected GitHub push events to Jenkins to trigger
+              a Laravel deployment on AWS EC2, including dependency
+              installation, cache clearing, migrations and service restart.
+            </p>
+
+            <div class="tags">
+              <span>Jenkins</span>
+              <span>GitHub Webhooks</span>
+              <span>AWS EC2</span>
+              <span>Laravel</span>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/timmerjamshed/assessment-app"
+               target="_blank" rel="noopener">
+              VIEW PROJECT REPOSITORY ↗
+            </a>
+          </div>
+
+          <div class="architecture">
+            GITHUB PUSH
+            <br>↓<br>
+            <strong>JENKINS PIPELINE</strong>
+            <br>↓<br>
+            AWS EC2 DEPLOYMENT
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <div>
+            <div class="project-category">
+              CONTAINERS / APPLICATION DELIVERY
+            </div>
+
+            <h3>Multi-Container IT Asset Management</h3>
+
+            <p class="project-description">
+              Worked with a Flask API, PostgreSQL database and Nginx
+              reverse proxy using Docker Compose. Explored service
+              networking, persistent volumes and health checks.
+            </p>
+
+            <div class="tags">
+              <span>Docker Compose</span>
+              <span>Flask</span>
+              <span>PostgreSQL</span>
+              <span>Nginx</span>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/timmerjamshed/docker-compose-it-asset-management"
+               target="_blank" rel="noopener">
+              VIEW PROJECT REPOSITORY ↗
+            </a>
+          </div>
+
+          <div class="architecture">
+            CLIENT
+            <br>↓<br>
+            <strong>NGINX REVERSE PROXY</strong>
+            <br>↓<br>
+            FLASK API / DATABASE
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <div>
+            <div class="project-category">
+              OBSERVABILITY / CONTAINER METRICS
+            </div>
+
+            <h3>Container Monitoring Stack</h3>
+
+            <p class="project-description">
+              Deployed Prometheus, Grafana and cAdvisor to collect
+              container CPU, memory and network metrics. Used PromQL
+              and dashboards to inspect workload behaviour.
+            </p>
+
+            <div class="tags">
+              <span>Prometheus</span>
+              <span>Grafana</span>
+              <span>cAdvisor</span>
+              <span>PromQL</span>
+            </div>
+
+            <a class="project-link"
+               href="https://github.com/timmerjamshed/docker-monitoring-lab"
+               target="_blank" rel="noopener">
+              VIEW PROJECT REPOSITORY ↗
+            </a>
+          </div>
+
+          <div class="architecture">
+            CONTAINERS
+            <br>↓<br>
+            <strong>cADVISOR</strong>
+            <br>↓<br>
+            PROMETHEUS → GRAFANA
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <div>
+            <div class="project-category">
+              PYTHON / FINOPS / AUTOMATION
+            </div>
+
+            <h3>AWS Cloud Cost Guard</h3>
+
+            <p class="project-description">
+              Developed a Python rules engine that analyses a sample
+              AWS inventory and generates JSON, CSV and HTML reports
+              identifying potential cost and configuration issues.
+            </p>
+
+            <div class="tags">
+              <span>Python</span>
+              <span>pytest</span>
+              <span>JSON</span>
+              <span>CSV</span>
+              <span>HTML</span>
+            </div>
+
+            <p class="project-description" style="margin-top:12px">
+              Demo-data MVP: 13 sample resources, 6 findings
+              and 4 tests passed. Not a live AWS scanner.
+            </p>
+
+            <a class="project-link"
+               href="https://github.com/timmerjamshed/aws-cost-guard"
+               target="_blank" rel="noopener">
+              VIEW PROJECT REPOSITORY ↗
+            </a>
+          </div>
+
+          <div class="architecture">
+            SAMPLE INVENTORY
+            <br>↓<br>
+            <strong>PYTHON RULES ENGINE</strong>
+            <br>↓<br>
+            FINDINGS / REPORTS
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section class="section" id="skills">
+      <div class="container">
+
+        <div class="section-label">04 / Technical skills</div>
+
+        <h2 class="section-title">
+          Technologies and <span>tools.</span>
+        </h2>
+
+        <p class="section-intro">
+          Technologies explored through practical labs,
+          infrastructure projects and ongoing technical learning.
+        </p>
+
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <h3>AWS & Cloud</h3>
+            <p>
+              EC2, VPC, Security Groups, S3, RDS, ALB,
+              Launch Templates and Auto Scaling.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Linux & Infrastructure</h3>
+            <p>
+              Ubuntu, Rocky Linux, Nginx, Gunicorn,
+              system administration and networking fundamentals.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Containers</h3>
+            <p>
+              Docker, Docker Compose, container images,
+              service networking and persistent volumes.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3>CI/CD</h3>
+            <p>
+              Jenkins, GitHub Webhooks, Git
+              and GitHub Actions fundamentals.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Monitoring</h3>
+            <p>
+              Prometheus, Grafana, cAdvisor,
+              PromQL and monitoring dashboards.
+            </p>
+          </article>
+
+          <article class="skill-card">
+            <h3>Programming & Databases</h3>
+            <p>
+              Python scripting, Flask, Django,
+              PostgreSQL, MySQL and REST API fundamentals.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section class="section" id="education">
+      <div class="container">
+
+        <div class="section-label">05 / Education</div>
+
+        <h2 class="section-title">
+          Academic <span>background.</span>
+        </h2>
+
+        <p class="section-intro">
+          My academic foundation in information technology
+          supports my ongoing development in cloud infrastructure.
+        </p>
+
+        <article class="education-card">
+
+          <h3>Bachelor of Science in Information Technology</h3>
+
+          <p>Bahauddin Zakariya University</p>
+
+          <p>2014 – 2019</p>
+
+          <p><strong>CGPA: 3.52 / 4.00</strong></p>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+      <div class="container">
+
+        <div class="section-label">06 / Get in touch</div>
+
+        <h2 class="section-title">
+          Let's connect and
+          <span>work together.</span>
+        </h2>
+
+        <p class="section-intro">
+          I'm interested in junior Cloud Engineering, Linux
+          Administration, Infrastructure Support and DevOps
+          opportunities, internships and practical collaborations.
+        </p>
+
+        <div class="contact-panel">
+
+          <h3>Connect with me</h3>
+
+          <p>
+            Explore my technical work or connect with me
+            through the platforms below.
+          </p>
+
+          <div class="contact-links">
+
+            <a href="https://github.com/timmerjamshed"
+               target="_blank" rel="noopener">
+              GITHUB ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/timmer-jamshed"
+               target="_blank" rel="noopener">
+              LINKEDIN ↗
+            </a>
+
+            <a href="assets/Timmer_Jamshed_CV.pdf"
+               target="_blank">
+              MY CV ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-content">
+
+      <span>© <span id="year"></span> TIMMER JAMSHED</span>
+
+      <span>BUILT WITH HTML, CSS & JAVASCRIPT</span>
+
     </div>
-    <div class="diagram">
-      SAMPLE INVENTORY<br>↓<br>
-      <b>PYTHON RULES ENGINE</b><br>↓<br>
-      FINDINGS / REPORTS
-    </div>
-  </article>
+  </footer>
 
-</section>
 
-<!-- SKILLS -->
-
-<section class="page" id="skills">
-
-  <div class="eyebrow">03 / Technical toolkit</div>
-
-  <h2 class="heading">
-    Tools I use to <span>solve problems.</span>
-  </h2>
-
-  <p class="intro">
-    A practical overview of technologies explored through
-    projects, labs and technical learning.
-  </p>
-
-  <div class="grid">
-
-    <article class="card">
-      <h3>AWS & Cloud Infrastructure</h3>
-      <p>
-        EC2, VPC, Security Groups, S3, RDS, Application Load Balancer,
-        Launch Templates and Auto Scaling.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Linux & Web Infrastructure</h3>
-      <p>
-        Ubuntu, Rocky Linux, Nginx, Gunicorn, system administration,
-        networking fundamentals and reverse proxies.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Containers</h3>
-      <p>
-        Docker, Docker Compose, container images, service networking,
-        persistent volumes and health checks.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>CI/CD & Version Control</h3>
-      <p>
-        Jenkins, GitHub Webhooks, Git and GitHub Actions fundamentals.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Monitoring & Observability</h3>
-      <p>
-        Prometheus, Grafana, cAdvisor, PromQL, metrics collection
-        and monitoring dashboards.
-      </p>
-    </article>
-
-    <article class="card">
-      <h3>Programming & Databases</h3>
-      <p>
-        Python scripting, Flask, Django, PostgreSQL, MySQL
-        and REST API fundamentals.
-      </p>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- EXPERIENCE -->
-
-<section class="page" id="experience">
-
-  <div class="eyebrow">04 / Professional background</div>
-
-  <h2 class="heading">
-    Experience, education <span>& development.</span>
-  </h2>
-
-  <div class="split">
-
-    <article class="timeline">
-      <h3>Admin Officer</h3>
-      <b>University of Lahore Teaching Hospital</b>
-      <p>Current position</p>
-      <p>
-        Administrative and documentation workflows, coordination
-        across departments, and day-to-day operational follow-through
-        in a hospital environment.
-      </p>
-    </article>
-
-    <article class="timeline">
-      <h3>BS Information Technology</h3>
-      <b>Bahauddin Zakariya University</b>
-      <p>2014–2019 · CGPA 3.52 / 4.00</p>
-      <p>
-        Academic foundation in information technology,
-        databases, operating systems, networking and
-        software systems.
-      </p>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="page" id="contact">
-
-  <div class="eyebrow">05 / Contact</div>
-
-  <h2 class="heading">
-    Let's build something <span>reliable.</span>
-  </h2>
-
-  <p class="intro">
-    I'm interested in junior Cloud Engineering, Linux Administration,
-    Infrastructure Support and DevOps opportunities, internships,
-    and practical engineering collaborations.
-  </p>
-
-  <div class="contact-list">
-
-    <a href="https://www.linkedin.com/in/timmer-jamshed"
-       target="_blank" rel="noopener">
-      <span>LINKEDIN</span>
-      Connect professionally ↗
-    </a>
-
-    <a href="https://github.com/timmerjamshed"
-       target="_blank" rel="noopener">
-      <span>GITHUB</span>
-      Explore repositories ↗
-    </a>
-
-    <a href="assets/Timmer_Jamshed_CV.pdf" target="_blank">
-      <span>RESUME</span>
-      View CV ↓
-    </a>
-
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    © <span id="year"></span> TIMMER JAMSHED
-    · Designed and built with HTML, CSS and JavaScript.
-  </div>
-</footer>
-
-<script>
-function showPage(id) {
-  const selected = document.getElementById(id);
-
-  if (!selected || !selected.classList.contains('page')) {
-    return;
-  }
-
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.toggle('active', page.id === id);
-  });
-
-  document.querySelectorAll('nav button').forEach(button => {
-    button.classList.toggle('active', button.dataset.page === id);
-  });
-
-  history.replaceState(null, '', '#' + id);
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-}
-
-document.querySelectorAll('nav button').forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.page);
-  });
-});
-
-function loadPageFromHash() {
-  const id = window.location.hash.replace('#', '');
-  if (id) showPage(id);
-}
-
-window.addEventListener('hashchange', loadPageFromHash);
-
-document.getElementById('year').textContent =
-  new Date().getFullYear();
-
-loadPageFromHash();
-</script>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
-
-
 
 
 
